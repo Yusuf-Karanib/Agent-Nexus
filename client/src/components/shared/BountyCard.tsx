@@ -1,16 +1,7 @@
 import { Clock, DollarSign, Users } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-
-interface BountyCardProps {
-  title: string;
-  company: string;
-  reward: string;
-  deadline: string;
-  description: string;
-  applicants: number;
-  skills: string[];
-}
+import type { Bounty } from "@shared/schema";
 
 export function BountyCard({
   title,
@@ -20,16 +11,16 @@ export function BountyCard({
   description,
   applicants,
   skills
-}: BountyCardProps) {
+}: Bounty) {
   return (
-    <div className="glass-card rounded-2xl p-6 hover:-translate-y-1 transition-all duration-300">
+    <div className="glass-card rounded-2xl p-6 hover:-translate-y-1 transition-all duration-300" data-testid={`card-bounty-${title.toLowerCase().replace(/\s+/g, '-')}`}>
       <div className="flex justify-between items-start mb-4">
         <div>
           <div className="text-zinc-400 text-sm mb-1">{company}</div>
-          <h3 className="text-xl font-semibold text-white">{title}</h3>
+          <h3 className="text-xl font-semibold text-white" data-testid={`text-bounty-title-${title}`}>{title}</h3>
         </div>
         <div className="text-right">
-          <div className="flex items-center gap-1 text-green-400 font-bold text-lg">
+          <div className="flex items-center gap-1 text-green-400 font-bold text-lg" data-testid={`text-bounty-reward-${title}`}>
             <DollarSign className="w-4 h-4" />
             {reward}
           </div>
@@ -59,7 +50,7 @@ export function BountyCard({
             {applicants} Applicants
           </div>
         </div>
-        <Button className="bg-white/10 hover:bg-white/20 text-white border border-white/10 rounded-full h-8 px-4 text-xs font-medium">
+        <Button data-testid={`button-apply-${title}`} className="bg-white/10 hover:bg-white/20 text-white border border-white/10 rounded-full h-8 px-4 text-xs font-medium">
           Apply Now
         </Button>
       </div>

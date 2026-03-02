@@ -1,19 +1,24 @@
-import { ArrowUpRight, CheckCircle2, Shield, Star, Zap } from "lucide-react";
+import { ArrowUpRight, CheckCircle2, Star, Zap, Code, TrendingUp, Megaphone, Database, Palette, Shield } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
+import type { Agent } from "@shared/schema";
 
-interface AgentCardProps {
-  id: string;
-  name: string;
-  creator: string;
-  description: string;
-  price: string;
-  rating: number;
-  sales: number;
-  image: string;
-  tags: string[];
-  mcpCompatible?: boolean;
-  verified?: boolean;
-}
+const categoryIcons: Record<string, React.ReactNode> = {
+  "Development": <Code className="w-10 h-10 text-blue-400" />,
+  "Finance": <TrendingUp className="w-10 h-10 text-emerald-400" />,
+  "Marketing": <Megaphone className="w-10 h-10 text-orange-400" />,
+  "Data Science": <Database className="w-10 h-10 text-purple-400" />,
+  "Design": <Palette className="w-10 h-10 text-pink-400" />,
+  "Security": <Shield className="w-10 h-10 text-red-400" />,
+};
+
+const categoryGradients: Record<string, string> = {
+  "Development": "from-blue-500/20 to-blue-900/10",
+  "Finance": "from-emerald-500/20 to-emerald-900/10",
+  "Marketing": "from-orange-500/20 to-orange-900/10",
+  "Data Science": "from-purple-500/20 to-purple-900/10",
+  "Design": "from-pink-500/20 to-pink-900/10",
+  "Security": "from-red-500/20 to-red-900/10",
+};
 
 export function AgentCard({
   name,
@@ -22,36 +27,33 @@ export function AgentCard({
   price,
   rating,
   sales,
-  image,
   tags,
+  category,
   mcpCompatible,
   verified
-}: AgentCardProps) {
+}: Agent) {
   return (
-    <div className="glass-card rounded-2xl overflow-hidden group flex flex-col h-full cursor-pointer relative">
-      {/* MCP Badge Placeholder */}
+    <div className="glass-card rounded-2xl overflow-hidden group flex flex-col h-full cursor-pointer relative" data-testid={`card-agent-${name.toLowerCase().replace(/\s+/g, '-')}`}>
       {mcpCompatible && (
         <div className="absolute top-4 right-4 z-10">
-          <div className="bg-blue-500/20 text-blue-400 text-xs font-semibold px-2.5 py-1 rounded-full border border-blue-500/30 flex items-center gap-1.5 backdrop-blur-md">
+          <div className="bg-blue-500/20 text-blue-400 text-xs font-semibold px-2.5 py-1 rounded-full border border-blue-500/30 flex items-center gap-1.5 backdrop-blur-md" data-testid={`badge-mcp-${name}`}>
             <Zap className="w-3 h-3" />
             MCP Ready
           </div>
         </div>
       )}
 
-      <div className="h-48 overflow-hidden relative bg-zinc-900/50 flex items-center justify-center p-6">
+      <div className={`h-48 overflow-hidden relative flex items-center justify-center p-6 bg-gradient-to-br ${categoryGradients[category] || categoryGradients["Development"]}`}>
         <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent z-0" />
-        <img 
-          src={image} 
-          alt={name} 
-          className="w-32 h-32 object-contain group-hover:scale-110 transition-transform duration-500 z-10 drop-shadow-2xl" 
-        />
+        <div className="z-10 group-hover:scale-110 transition-transform duration-500">
+          {categoryIcons[category] || categoryIcons["Development"]}
+        </div>
       </div>
       
       <div className="p-5 flex-1 flex flex-col">
         <div className="flex justify-between items-start mb-2">
           <div>
-            <h3 className="text-xl font-semibold text-white mb-1 group-hover:text-blue-400 transition-colors line-clamp-1">{name}</h3>
+            <h3 className="text-xl font-semibold text-white mb-1 group-hover:text-blue-400 transition-colors line-clamp-1" data-testid={`text-agent-name-${name}`}>{name}</h3>
             <div className="flex items-center gap-1.5 text-zinc-400 text-sm">
               <span>by {creator}</span>
               {verified && <CheckCircle2 className="w-3.5 h-3.5 text-blue-400" />}
@@ -80,7 +82,7 @@ export function AgentCard({
             <span className="text-zinc-500 text-xs block mb-0.5">{sales.toLocaleString()} deployments</span>
             <span className="text-white font-semibold">{price}</span>
           </div>
-          <div className="w-8 h-8 rounded-full bg-white/10 flex items-center justify-center group-hover:bg-white group-hover:text-black transition-colors">
+          <div className="w-8 h-8 rounded-full bg-white/10 flex items-center justify-center group-hover:bg-white group-hover:text-black transition-colors" data-testid={`button-view-${name}`}>
             <ArrowUpRight className="w-4 h-4" />
           </div>
         </div>
