@@ -1,6 +1,6 @@
 import { ArrowUpRight, CheckCircle2, Star, Zap, Code, TrendingUp, Megaphone, Database, Palette, Shield } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
-import type { Agent } from "@shared/schema";
+import type { MockAgent } from "@/data/mockData";
 
 const categoryIcons: Record<string, React.ReactNode> = {
   "Development": <Code className="w-10 h-10 text-blue-400" />,
@@ -31,7 +31,7 @@ export function AgentCard({
   category,
   mcpCompatible,
   verified
-}: Agent) {
+}: MockAgent) {
   return (
     <div className="glass-card rounded-2xl overflow-hidden group flex flex-col h-full cursor-pointer relative" data-testid={`card-agent-${name.toLowerCase().replace(/\s+/g, '-')}`}>
       {mcpCompatible && (

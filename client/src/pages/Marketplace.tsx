@@ -1,10 +1,9 @@
-import { useState } from "react";
+import { useState, useMemo } from "react";
 import { Filter, SlidersHorizontal } from "lucide-react";
 import { AgentCard } from "@/components/shared/AgentCard";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { useQuery } from "@tanstack/react-query";
-import type { Agent } from "@shared/schema";
+import { mockAgents } from "@/data/mockData";
 
 export default function Marketplace() {
   const [activeCategory, setActiveCategory] = useState("All");
@@ -12,14 +11,25 @@ export default function Marketplace() {
   
   const categories = ["All", "Development", "Finance", "Marketing", "Data Science", "Design"];
 
-  const queryParams = new URLSearchParams();
-  if (activeCategory !== "All") queryParams.set("category", activeCategory);
-  if (search) queryParams.set("search", search);
-  const queryString = queryParams.toString();
+  const filteredAgents = useMemo(() => {
+    let results = mockAgents;
 
-  const { data: agents = [], isLoading } = useQuery<Agent[]>({
-    queryKey: [`/api/agents${queryString ? `?${queryString}` : ""}`],
-  });
+    if (activeCategory !== "All") {
+      results = results.filter(a => a.category === activeCategory);
+    }
+
+    if (search.trim()) {
+      const q = search.toLowerCase();
+      results = results.filter(a =>
+        a.name.toLowerCase().includes(q) ||
+        a.creator.toLowerCase().includes(q) ||
+        a.description.toLowerCase().includes(q) ||
+        a.tags.some(t => t.toLowerCase().includes(q))
+      );
+    }
+
+    return results;
+  }, [activeCategory, search]);
 
   return (
     <div className="min-h-screen pt-24 pb-20">
@@ -68,19 +78,13 @@ export default function Marketplace() {
           </div>
         </div>
 
-        {isLoading ? (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {[1, 2, 3, 4, 5, 6].map(i => (
-              <div key={i} className="glass-card rounded-2xl h-96 animate-pulse" />
-            ))}
-          </div>
-        ) : agents.length === 0 ? (
+        {filteredAgents.length === 0 ? (
           <div className="text-center py-20">
             <p className="text-zinc-500 text-lg">No agents found matching your criteria.</p>
           </div>
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {agents.map(agent => (
+            {filteredAgents.map(agent => (
               <AgentCard key={agent.id} {...agent} />
             ))}
           </div>

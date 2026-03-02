@@ -2,15 +2,10 @@ import { ArrowRight, ChevronRight, Terminal } from "lucide-react";
 import { Link } from "wouter";
 import { Button } from "@/components/ui/button";
 import { AgentCard } from "@/components/shared/AgentCard";
-import { useQuery } from "@tanstack/react-query";
-import type { Agent } from "@shared/schema";
+import { mockAgents } from "@/data/mockData";
 
 export default function Home() {
-  const { data: agents = [], isLoading } = useQuery<Agent[]>({
-    queryKey: ["/api/agents"],
-  });
-
-  const featured = agents.slice(0, 3);
+  const featured = mockAgents.slice(0, 3);
 
   return (
     <div className="min-h-screen">
@@ -71,19 +66,11 @@ export default function Home() {
             </Link>
           </div>
 
-          {isLoading ? (
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-              {[1, 2, 3].map(i => (
-                <div key={i} className="glass-card rounded-2xl h-96 animate-pulse" />
-              ))}
-            </div>
-          ) : (
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-              {featured.map(agent => (
-                <AgentCard key={agent.id} {...agent} />
-              ))}
-            </div>
-          )}
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {featured.map(agent => (
+              <AgentCard key={agent.id} {...agent} />
+            ))}
+          </div>
         </div>
       </section>
 
