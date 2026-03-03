@@ -9,7 +9,10 @@ export default function Marketplace() {
   const [activeCategory, setActiveCategory] = useState("All");
   const [search, setSearch] = useState("");
   
-  const categories = ["All", "Development", "Finance", "Marketing", "Data Science", "Design"];
+  const categories = useMemo(() => {
+    const cats = Array.from(new Set(mockAgents.map(a => a.category)));
+    return ["All", ...cats.sort()];
+  }, []);
 
   const filteredAgents = useMemo(() => {
     let results = mockAgents;

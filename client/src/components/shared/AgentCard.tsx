@@ -1,4 +1,4 @@
-import { ArrowUpRight, CheckCircle2, Star, Zap, Code, TrendingUp, Megaphone, Database, Palette, Shield } from "lucide-react";
+import { ArrowUpRight, CheckCircle2, Star, Zap, Code, TrendingUp, Megaphone, Database, Palette, Shield, Truck, Scale, HandCoins, Cpu } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import type { MockAgent } from "@/data/mockData";
 
@@ -9,6 +9,9 @@ const categoryIcons: Record<string, React.ReactNode> = {
   "Data Science": <Database className="w-10 h-10 text-purple-400" />,
   "Design": <Palette className="w-10 h-10 text-pink-400" />,
   "Security": <Shield className="w-10 h-10 text-red-400" />,
+  "Sales": <HandCoins className="w-10 h-10 text-amber-400" />,
+  "Operations": <Truck className="w-10 h-10 text-cyan-400" />,
+  "Legal": <Scale className="w-10 h-10 text-violet-400" />,
 };
 
 const categoryGradients: Record<string, string> = {
@@ -18,6 +21,9 @@ const categoryGradients: Record<string, string> = {
   "Data Science": "from-purple-500/20 to-purple-900/10",
   "Design": "from-pink-500/20 to-pink-900/10",
   "Security": "from-red-500/20 to-red-900/10",
+  "Sales": "from-amber-500/20 to-amber-900/10",
+  "Operations": "from-cyan-500/20 to-cyan-900/10",
+  "Legal": "from-violet-500/20 to-violet-900/10",
 };
 
 export function AgentCard({
