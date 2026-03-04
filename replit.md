@@ -17,9 +17,12 @@ A high-end, modern AI Agent Marketplace featuring autonomous agent discovery, a 
 - `server/routes.ts` - API routes (/api/agents, /api/bounties, /api/deployments, /api/dashboard/stats)
 - `server/seed.ts` - Database seeder with sample data
 - `client/src/App.tsx` - Main app with routing
-- `client/src/pages/` - Home, Marketplace, Bounties, Dashboard pages
-- `client/src/components/shared/` - AgentCard, BountyCard reusable components
-- `client/src/components/layout/` - Navbar with glassmorphism
+- `client/src/pages/` - Home, Marketplace, Bounties, Dashboard, Admin, SellerDashboard pages
+- `client/src/components/shared/` - AgentCard, BountyCard, BountyList reusable components
+- `client/src/components/layout/` - Navbar with glassmorphism and role toggle
+- `client/src/lib/roles.ts` - Role system (BUYER/SELLER/ADMIN) with useRole hook
+- `client/src/data/mockData.ts` - Mock agent data (local, no DB)
+- `client/src/data/mockBounties.ts` - Mock bounty data (local, no DB)
 
 ## API Endpoints
 - `GET /api/agents` - List agents (supports ?category=X&search=Y)
